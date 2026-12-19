@@ -1,0 +1,39 @@
+[project]
+name = "analytics-cup"
+version = "0.1.0"
+description = "Chain labels, catch geometry, contest timing, defensive shape and created-shot value for SkillCorner basketball open data"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE.md"]
+authors = [
+    { name = "Amin Nabavi", email = "aminnabavi@cmail.carleton.ca" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "lifelines>=0.30.3",
+    "matplotlib>=3.11.2",
+    "numpy>=1.26.4",
+    "pandas>=2.3.3",
+    "pyarrow>=25.0.1",
+    "scikit-learn>=1.9.1",
+    "scipy>=1.17.1",
+    "statsmodels>=0.15.0",
+    "tabulate>=0.10.0",
+]
+
+[project.scripts]
+analytics-cup = "analytics_cup:main"
+
+[build-system]
+requires = ["uv_build>=0.12.17,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "jupyter>=1.1.1",
+    "pytest>=9.1.1",
+    "ruff>=0.16.8",
+]
+
+[tool.ruff]
+extend-exclude = ["notebook"]
